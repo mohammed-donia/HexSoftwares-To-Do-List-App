@@ -1,0 +1,402 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    position: relative;
+    overflow-x: hidden;
+}
+.bg-ornament {
+    position: fixed;
+    top: -40%;
+    left: -20%;
+    width: 140%;
+    height: 140%;
+    background: radial-gradient(circle at 30% 40%, rgba(255, 182, 193, 0.2), rgba(138, 43, 226, 0.15), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: slowDrift 24s infinite alternate ease-in-out;
+}
+
+@keyframes slowDrift {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0.5; }
+    100% { transform: translate(3%, 2%) rotate(3deg); opacity: 0.85; }
+}
+
+.todo-app {
+    max-width: 680px;
+    width: 100%;
+    background: rgba(22, 24, 45, 0.75);
+    backdrop-filter: blur(14px);
+    border-radius: 2.5rem;
+    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    z-index: 2;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.header {
+    background: linear-gradient(98deg, #1e1b4b, #2e1a5e, #4c1d6b);
+    padding: 2rem 2rem 1.6rem;
+    color: white;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 215, 255, 0.2);
+}
+
+.header h1 {
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.header h1 i {
+    font-size: 2rem;
+    color: #c084fc;
+}
+
+.sub {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    margin-top: 8px;
+    font-weight: 400;
+    color: #e2d4ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.sub i {
+    font-size: 1rem;
+}
+.add-task {
+    padding: 1.5rem 2rem 1rem 2rem;
+    background: rgba(15, 17, 30, 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.input-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#taskInput {
+    flex: 1;
+    padding: 14px 20px;
+    border: 2px solid rgba(139, 92, 246, 0.5);
+    border-radius: 3rem;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.25s;
+    background: #0b0d1e;
+    color: #f0eefc;
+    font-weight: 500;
+    font-family: inherit;
+}
+
+#taskInput:focus {
+    border-color: #c084fc;
+    box-shadow: 0 0 0 4px rgba(192, 132, 252, 0.3);
+    background: #10122b;
+}
+
+#addBtn {
+    background: linear-gradient(105deg, #8b5cf6, #6d28d9);
+    border: none;
+    padding: 0 28px;
+    border-radius: 3rem;
+    font-weight: 600;
+    font-size: 1rem;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 18px rgba(109, 40, 217, 0.4);
+    font-family: inherit;
+}
+
+#addBtn i {
+    font-size: 1.2rem;
+}
+
+#addBtn:hover {
+    background: linear-gradient(105deg, #a78bfa, #7c3aed);
+    transform: scale(0.96);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.6);
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    padding: 0.9rem 2rem;
+    background: rgba(10, 12, 26, 0.7);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: transparent;
+    border: none;
+    padding: 6px 20px;
+    border-radius: 3rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #cdc9ff;
+    transition: 0.2s;
+    font-family: inherit;
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-btn i {
+    font-size: 1.1rem;
+}
+
+.filter-btn.active {
+    background: #7c3aed;
+    color: white;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.5);
+}
+
+.filter-btn:hover:not(.active) {
+    background: rgba(139, 92, 246, 0.3);
+    color: white;
+}
+.tasks-container {
+    padding: 1.2rem 1.5rem 1.8rem 1.5rem;
+    max-height: 470px;
+    overflow-y: auto;
+}
+
+.tasks-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.task-item {
+    background: rgba(25, 27, 48, 0.8);
+    backdrop-filter: blur(4px);
+    border-radius: 1.5rem;
+    padding: 0.8rem 1rem 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: all 0.25s;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.task-item:hover {
+    border-color: #a78bfa;
+    background: rgba(35, 38, 65, 0.9);
+    transform: translateX(4px);
+}
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    cursor: pointer;
+}
+
+.task-check {
+    width: 22px;
+    height: 22px;
+    accent-color: #a855f7;
+    cursor: pointer;
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 2px #c084fc);
+}
+
+.task-text {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #f1f0ff;
+    word-break: break-word;
+    flex: 1;
+    transition: 0.2s;
+}
+
+.completed .task-text {
+    text-decoration: line-through;
+    color: #9ca3cf;
+    opacity: 0.7;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.edit-btn, .delete-btn {
+    background: rgba(0, 0, 0, 0.4);
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+    backdrop-filter: blur(4px);
+}
+
+.edit-btn {
+    color: #c084fc;
+}
+
+.edit-btn i {
+    font-size: 1.1rem;
+}
+
+.edit-btn:hover {
+    background: #4c1d95;
+    transform: scale(1.08);
+    color: white;
+}
+
+.delete-btn {
+    color: #f472b6;
+}
+
+.delete-btn i {
+    font-size: 1.1rem;
+}
+
+.delete-btn:hover {
+    background: #9f1239;
+    transform: scale(1.08);
+    color: #ffe4e6;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: #c4b5fd;
+    font-weight: 500;
+    background: rgba(21, 18, 45, 0.6);
+    border-radius: 2rem;
+    margin-top: 0.5rem;
+    border: 1px dashed #a78bfa;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.empty-message i {
+    font-size: 1.2rem;
+}
+
+.stats {
+    background: rgba(8, 9, 22, 0.85);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #cbc3ff;
+    border-top: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+#taskCounter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#taskCounter i {
+    font-size: 1.1rem;
+}
+
+#clearCompleted {
+    background: rgba(220, 38, 78, 0.2);
+    border: none;
+    color: #f9a8d4;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 16px;
+    border-radius: 2rem;
+    transition: 0.2s;
+    font-size: 0.8rem;
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#clearCompleted i {
+    font-size: 1rem;
+}
+
+#clearCompleted:hover {
+    background: #be185d;
+    color: white;
+    text-decoration: none;
+    box-shadow: 0 2px 8px #be185d;
+}
+.tasks-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tasks-container::-webkit-scrollbar-track {
+    background: #1a1c33;
+    border-radius: 10px;
+}
+
+.tasks-container::-webkit-scrollbar-thumb {
+    background: #7c3aed;
+    border-radius: 10px;
+}
+
+@media (max-width: 550px) {
+    .todo-app {
+        border-radius: 1.8rem;
+    }
+    .add-task, .filters, .stats {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    .task-text {
+        font-size: 0.9rem;
+    }
+    #addBtn {
+        padding: 0 18px;
+    }
+    .header h1 {
+        font-size: 1.7rem;
+    }
+    .filter-btn {
+        padding: 4px 14px;
+        font-size: 0.75rem;
+    }
+}

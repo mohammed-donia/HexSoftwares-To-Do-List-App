@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>To-Do</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel='stylesheet'>
+</head>
+<body>
+    <div class="bg-ornament"></div>
+    <div class="todo-app">
+        <div class="header">
+            <h1><i class='bx bx-check-double'></i> to-do list <i class='bx bx-list-check'></i></h1>
+            <div class="sub"><i class='bx bx-calendar-heart'></i> add, complete, edit — everything saves automatically</div>
+        </div>
+
+        <div class="add-task">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="write a new task ... press enter" autocomplete="off">
+                <button id="addBtn"><i class='bx bx-plus-circle'></i> add</button>
+            </div>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all"><i class='bx bx-grid-alt'></i> all</button>
+            <button class="filter-btn" data-filter="active"><i class='bx bx-hourglass'></i> active</button>
+            <button class="filter-btn" data-filter="completed"><i class='bx bx-check-circle'></i> completed</button>
+        </div>
+
+        <div class="tasks-container">
+            <ul class="tasks-list" id="tasksList">
+                <li class="empty-message"><i class='bx bx-spa'></i> no tasks yet add something beautiful <i class='bx bx-spa'></i></li>
+            </ul>
+        </div>
+
+        <div class="stats">
+            <span id="taskCounter"><i class='bx bx-task'></i> 0 tasks</span>
+            <button id="clearCompleted"><i class='bx bx-trash-alt'></i> clear completed</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
